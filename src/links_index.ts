@@ -70,10 +70,10 @@ export class LinkIndex {
       v.on("create", (file) => {
         // A new file can shift shortest-unique-path resolutions in *other*
         // fountain files, so rebuild fully (debounced).
-        if (file instanceof TFile) this.fullRebuild();
+        if (file instanceof TFile && file.extension === FOUNTAIN_EXT) this.fullRebuild();
       }),
       v.on("delete", (file) => {
-        if (file instanceof TFile) this.fullRebuild();
+        if (file instanceof TFile && file.extension === FOUNTAIN_EXT) this.fullRebuild();
       }),
       v.on("rename", (file, oldPath) => {
         if (!(file instanceof TFile)) return;
